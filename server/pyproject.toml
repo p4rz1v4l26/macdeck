@@ -23,3 +23,4 @@ ignore = ["UP007", "UP045"]  # keep `str | None` style working on Python 3.9 via
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
