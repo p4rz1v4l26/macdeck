@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: panel/package-lock.json
+      - name: Build the panel
+        working-directory: panel
+        run: npm ci && npm run build
+      - name: Package
+        run: |
+          name="macdeck-${GITHUB_REF_NAME#v}"
+          mkdir -p "dist/$name"
+          cp -R macdeck README.md LICENSE CHANGELOG.md server "dist/$name/"
+          rm -rf "dist/$name/server/tests"
+          (cd dist && zip -qr "$name.zip" "$name")
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true
