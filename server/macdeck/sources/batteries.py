@@ -47,7 +47,7 @@ def parse_ioreg(text: str) -> list[dict]:
             continue
         devices.append(
             {
-                "name": name.group(1),
+                "name": name.group(1).strip(),
                 "kind": kind_of(name.group(1)),
                 "percent": min(100, int(percent.group(1))),
                 "charging": None,
@@ -162,12 +162,13 @@ def levels(home=None) -> list[dict]:
 
         types = _minor_types()
         for found in ble.read(home).get("devices", []):
-            if found["name"] not in seen:
-                seen.add(found["name"])
+            name = str(found["name"]).strip()
+            if name not in seen:
+                seen.add(name)
                 devices.append(
                     {
-                        "name": found["name"],
-                        "kind": kind_of(found["name"], types.get(found["name"], "")),
+                        "name": name,
+                        "kind": kind_of(name, types.get(name, "")),
                         "percent": found["percent"],
                         "charging": None,
                     }
