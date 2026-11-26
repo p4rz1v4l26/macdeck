@@ -1,0 +1,98 @@
+/* Type, resets and the page frame. Sizes are in rem, and the root size follows the short
+   edge of the screen, so one layout fits a small phone and a tablet alike. */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: clamp(10px, 3.9vmin, 22px);
+  height: 100%;
+  overflow: clip;
+}
+
+body {
+  height: 100%;
+  overflow: clip;
+  background: var(--wall);
+  background-color: var(--base);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.35;
+  font-feature-settings: 'tnum', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+#root {
+  height: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+button:disabled {
+  color: var(--ink-2);
+  background-color: var(--track);
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 0.18rem solid var(--selected);
+  outline-offset: 0.15rem;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+h2 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 0.5rem;
+}
+
+small {
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+
+.quiet {
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  max-width: 62ch;
+}
+
+.icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

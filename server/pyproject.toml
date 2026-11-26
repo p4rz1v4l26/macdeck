@@ -1,0 +1,25 @@
+[project]
+name = "macdeck"
+dynamic = ["version"]
+description = "An Android phone as a desk panel for your Mac."
+readme = "../README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+
+[tool.setuptools.dynamic]
+version = { attr = "macdeck.__version__" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "BLE"]
+ignore = ["UP007", "UP045"]  # keep `str | None` style working on Python 3.9 via __future__ annotations
+
+[tool.ruff.lint.per-file-ignores]
+# AppleScript lives in string constants and reads better unwrapped
+"macdeck/sources/*.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

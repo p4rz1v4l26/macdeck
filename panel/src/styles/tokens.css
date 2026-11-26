@@ -1,0 +1,138 @@
+/* Themes. Every colour, font and surface the panel uses is a token declared here;
+   the component styles only ever read these variables. */
+
+:root,
+[data-theme='tahoe'] {
+  --wall: radial-gradient(120% 90% at 0% 100%, #2c5fd8 0%, transparent 58%),
+    radial-gradient(90% 80% at 100% 0%, #4f8fff 0%, transparent 60%), #0b1a3c;
+  --base: #0b1a3c;
+  --ink: #f4f7ff;
+  --ink-2: rgba(232, 239, 255, 0.7);
+  --placeholder: rgba(240, 244, 255, 0.86);
+  --tile: rgba(255, 255, 255, 0.12);
+  --tile-2: rgba(255, 255, 255, 0.2);
+  --edge: rgba(255, 255, 255, 0.22);
+  --blur: blur(26px) saturate(170%);
+  --accent: #f4f7ff;
+  --on-accent: #0b1a3c;
+  --track: rgba(255, 255, 255, 0.2);
+  --shadow: 0 0.6rem 2rem rgba(3, 10, 30, 0.3);
+  --radius: 1.5rem;
+  --ok: #42d77d;
+  --warn: #ffb340;
+  --danger: #ff5f57;
+  --info: #6aa8ff;
+  --banner: #16213b;
+  --banner-urgent: #b3261e;
+  --banner-ink: #f4f7ff;
+  --banner-ink-2: rgba(244, 247, 255, 0.72);
+  --banner-shadow: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.5);
+  --rest: #000;
+  --rest-ink: #7a7a7a; /* dim, but still 4.5:1 on black */
+  --qr: #fff;
+  --option-ink: #111;
+  --thumb-shadow: 0 0.1rem 0.4rem rgba(0, 0, 0, 0.3);
+  --selected: #6aa8ff;
+  --font: 'Inter Variable', system-ui, sans-serif;
+}
+
+[data-theme='daylight'] {
+  --wall: radial-gradient(110% 100% at 100% 0%, #c4dcf6 0%, transparent 60%),
+    radial-gradient(100% 90% at 0% 100%, #dfe9f5 0%, transparent 60%), #eef1f6;
+  --base: #eef1f6;
+  --ink: #1d1d1f;
+  --ink-2: rgba(29, 29, 31, 0.62);
+  --placeholder: rgba(29, 29, 31, 0.64);
+  --tile: rgba(255, 255, 255, 0.62);
+  --tile-2: rgba(255, 255, 255, 0.95);
+  --edge: rgba(255, 255, 255, 0.95);
+  --blur: blur(26px) saturate(160%);
+  --accent: #0a6cdf;
+  --on-accent: #fff;
+  --track: rgba(29, 29, 31, 0.12);
+  --shadow: 0 0.5rem 1.6rem rgba(60, 80, 120, 0.16);
+  --ok: #1f9d52;
+  --warn: #c77700;
+  --danger: #d93025;
+  --info: #0a6cdf;
+  --selected: #0a6cdf;
+}
+
+[data-theme='graphite'] {
+  --wall: #1c1c1e;
+  --base: #1c1c1e;
+  --ink: #f2f2f7;
+  --ink-2: #a1a1a8;
+  --placeholder: #b4b4ba;
+  --tile: #2c2c2e;
+  --tile-2: #3a3a3c;
+  --edge: transparent;
+  --blur: none;
+  --accent: #d1d1d6;
+  --on-accent: #1c1c1e;
+  --track: #48484a;
+  --shadow: none;
+  --radius: 1.1rem;
+}
+
+/* Aqua: pinstripes and gel buttons, in the spirit of Mac OS X 10.0. */
+[data-theme='aqua'] {
+  --wall: repeating-linear-gradient(0deg, #f1f4f8 0 2px, #e3e8ef 2px 4px);
+  --base: #eef2f7;
+  --ink: #1b1b1b;
+  --ink-2: #545e6c;
+  --placeholder: #545e6c;
+  --tile: #fff;
+  --tile-2: #eaf2fd;
+  --edge: #a9b4c4;
+  --blur: none;
+  --accent: #2a7de1;
+  --on-accent: #0b1220; /* Aqua's gel buttons had black text */
+  --track: #dfe5ee;
+  --shadow: 0 1px 0 #fff inset, 0 0.15rem 0.5rem rgba(40, 60, 90, 0.2);
+  --radius: 0.7rem;
+  --ok: #1f9d52;
+  --warn: #c77700;
+  --danger: #d93025;
+  --info: #2a7de1;
+  --selected: #2a7de1;
+  --gel: linear-gradient(#9fd0ff 0%, #4f9bef 48%, #2a7de1 52%, #7fbcfb 100%);
+  --gel-edge: #2463b3;
+  --gel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 2px rgba(20, 60, 120, 0.5);
+  --gel-key-shine: rgba(255, 255, 255, 0.85);
+  --gel-key-drop: rgba(40, 60, 90, 0.35);
+  --gel-text: #0b1220;
+  --gel-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  --stripes: repeating-linear-gradient(115deg, #62aaf5 0 0.5rem, #2a7de1 0.5rem 1rem);
+  --meter-edge: #9aa6b8;
+  --meter-inset: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+  --mix-white: #fff;
+  --mix-black: #000;
+  --font: 'Lucida Grande', 'Lucida Sans Unicode', 'Inter Variable', system-ui, sans-serif;
+}
+
+/* Night: true black so an OLED screen switches its pixels off, and dim text. */
+[data-theme='night'] {
+  --wall: #000;
+  --base: #000;
+  --ink: #b9b9b9;
+  --ink-2: #7a7a7a;
+  --placeholder: #8a8a8a;
+  --tile: transparent;
+  --tile-2: #161616;
+  --edge: #2a2a2a;
+  --blur: none;
+  --accent: #c47a09;
+  --on-accent: #000;
+  --track: #1f1f1f;
+  --shadow: none;
+  --radius: 1.1rem;
+  --ok: #3f9e5f;
+  --warn: #c47a09;
+  --danger: #b4443e;
+  --info: #5c84b8;
+  --banner: #121212;
+  --banner-ink: #c9c9c9;
+  --night-key: #000;
+  --selected: #c47a09;
+}
