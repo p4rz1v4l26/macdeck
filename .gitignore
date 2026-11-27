@@ -9,6 +9,10 @@ __pycache__/
 node_modules/
 server/macdeck/static/
 
+# Design-check screenshots, and the demo the Pages workflow builds
+site/.hallmark/
+site/demo/
+
 # Local tools and settings from early versions
 .tools/
 config.json

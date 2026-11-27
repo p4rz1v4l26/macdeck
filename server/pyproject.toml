@@ -1,7 +1,7 @@
 [project]
 name = "macdeck"
 dynamic = ["version"]
-description = "An Android phone as a desk panel for your Mac."
+description = "Any phone, tablet or iPad as a desk panel for your Mac."
 readme = "../README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"

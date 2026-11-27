@@ -1,7 +1,7 @@
 // Phones only allow full screen right after a tap. The panel asks for one tap when it opens,
 // and any later tap restores full screen if the phone left it. A Mac browser never does this.
 import { useEffect, useState } from 'react'
-import { local } from './api.js'
+import { DEMO, local } from './api.js'
 
 const isTouch = () => window.matchMedia?.('(pointer: coarse)').matches
 const isInstalled = () =>
@@ -25,7 +25,7 @@ export function enterFullscreen() {
 
 // Returns [needs the start screen, start()].
 export function useAutoFullscreen() {
-  const wanted = () => autoFullscreen() && !isInstalled() && !!document.documentElement.requestFullscreen
+  const wanted = () => !DEMO && autoFullscreen() && !isInstalled() && !!document.documentElement.requestFullscreen
   const [waiting, setWaiting] = useState(wanted)
 
   useEffect(() => {

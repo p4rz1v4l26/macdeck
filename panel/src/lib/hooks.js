@@ -10,12 +10,14 @@ export function useNow(ms = 1000) {
   return now
 }
 
-// The phone's own battery, where Chrome reports it (Android does). null when it doesn't.
-export function usePhoneBattery() {
+// The battery of the device showing the panel, where the browser reports it (Chrome on Android
+// does; Safari doesn't). null when it doesn't.
+export function useDeviceBattery() {
   const [battery, setBattery] = useState(null)
   useEffect(() => {
     let source
-    const read = () => setBattery({ percent: Math.round(source.level * 100), charging: source.charging })
+    const kind = Math.min(screen.width, screen.height) >= 600 ? 'tablet' : 'phone'
+    const read = () => setBattery({ kind, percent: Math.round(source.level * 100), charging: source.charging })
     navigator
       .getBattery?.()
       .then((b) => {

@@ -1,3 +1,5 @@
+import { demoApi } from './demo.js'
+
 // Talks to the MacDeck server. A phone on Wi-Fi sends the pairing key with every request;
 // the Mac itself and a phone on USB don't need one.
 
@@ -29,7 +31,11 @@ function pairingKey() {
   return local.get('key', '')
 }
 
-export async function api(path, { method = 'GET', body } = {}) {
+export const DEMO = import.meta.env.MODE === 'demo'
+
+export async function api(path, options = {}) {
+  if (DEMO) return demoApi(path, options)
+  const { method = 'GET', body } = options
   const res = await fetch('/api/' + path, {
     method,
     headers: { 'X-Key': pairingKey(), ...(body ? { 'Content-Type': 'application/json' } : {}) },

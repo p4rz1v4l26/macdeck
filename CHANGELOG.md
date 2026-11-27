@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Works on any phone, tablet or iPad: device-neutral wording, and Home Screen support on iPhone and iPad.
+- Website at macdeck.parzival.site with a live demo of the real panel (`npm run build:demo`).
+
 ## 0.1.0
 
 First public release.

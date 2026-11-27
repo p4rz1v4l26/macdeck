@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MacDeck: any phone, tablet or iPad as a desk panel for your Mac</title>
+    <meta name="description" content="MacDeck turns any phone, tablet or iPad into a live panel for your Mac: keys, music, calendar, battery rings and Claude usage. Free and open source. Try the live demo." />
+    <meta name="theme-color" content="#16191d" />
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://macdeck.parzival.site/" />
+    <meta property="og:title" content="MacDeck" />
+    <meta property="og:description" content="Any phone, tablet or iPad as a live desk panel for your Mac. Free and open source." />
+    <meta property="og:image" content="https://macdeck.parzival.site/img/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://macdeck.parzival.site/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="fonts/host-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header class="nav container">
+      <a class="wordmark" href="#top" aria-label="MacDeck home">
+        <img src="img/icon.svg" alt="" width="28" height="28" />
+        MacDeck
+      </a>
+      <nav aria-label="Sections">
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/p4rz1v4l26/macdeck">GitHub</a>
+      </nav>
+      <a class="btn btn--quiet" href="https://github.com/p4rz1v4l26/macdeck/releases/latest">Download for Mac</a>
+    </header>
+
+    <main id="top">
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <h1 id="hero-title">The desk panel you already own.</h1>
+          <div class="hero-side">
+            <p class="lead">Any phone, tablet or iPad becomes a live panel for your Mac.</p>
+            <div class="actions">
+              <a class="btn btn--primary" href="https://github.com/p4rz1v4l26/macdeck/releases/latest">Download for Mac</a>
+              <a class="btn" href="https://github.com/p4rz1v4l26/macdeck">Source on GitHub</a>
+            </div>
+            <p class="fine">Free and MIT licensed. Works with Android, iPhone and iPad.</p>
+          </div>
+        </div>
+
+        <div class="stage" id="demo" data-stage>
+          <div class="stage-bar">
+            <div class="segmented" role="group" aria-label="Screen size">
+              <button type="button" data-device="phone" aria-pressed="true">Phone</button>
+              <button type="button" data-device="tablet" aria-pressed="false">Tablet</button>
+            </div>
+            <div class="themes" role="group" aria-label="Theme">
+              <button type="button" data-theme="tahoe" aria-pressed="true">Tahoe</button>
+              <button type="button" data-theme="daylight" aria-pressed="false">Daylight</button>
+              <button type="button" data-theme="graphite" aria-pressed="false">Graphite</button>
+              <button type="button" data-theme="aqua" aria-pressed="false">Aqua</button>
+              <button type="button" data-theme="night" aria-pressed="false">Night</button>
+            </div>
+            <a class="stage-open" href="demo/index.html#home">Open full screen</a>
+          </div>
+          <div class="screen" data-device-box>
+            <iframe src="demo/index.html#home" title="MacDeck live demo: the real panel running on sample data" width="844" height="390"></iframe>
+          </div>
+          <p class="stage-note">The real panel, running here on sample data. Tap a key, skip a track, swipe between pages.</p>
+        </div>
+      </section>
+
+      <section class="section container proof" aria-labelledby="proof-title">
+        <div class="section-head">
+          <h2 id="proof-title">Batteries macOS can’t see</h2>
+          <p class="lead">Many keyboards and mice report their charge over Bluetooth but not to macOS. MacDeck asks them directly.</p>
+        </div>
+        <div class="readout">
+          <div class="readout-head">
+            <span>Batteries</span>
+            <span class="measured cool">./macdeck doctor, 26 Nov 2026 at 22:30</span>
+          </div>
+          <table>
+            <caption class="visually-hidden">Battery levels reported by macOS compared with MacDeck</caption>
+            <thead>
+              <tr><th scope="col">Device</th><th scope="col">macOS</th><th scope="col">MacDeck</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="measured device">Mac</td><td class="measured">79%</td><td class="measured">79%</td></tr>
+              <tr><td class="measured device">AULA-F75 5.0 KB</td><td class="measured minus">no battery level</td><td class="measured plus">71%</td></tr>
+              <tr><td class="measured device">Gravastar M2</td><td class="measured minus">no battery level</td><td class="measured plus">20%</td></tr>
+            </tbody>
+          </table>
+          <p class="readout-foot">At 20%, the mouse raised a low-battery alert on the panel.</p>
+        </div>
+      </section>
+
+      <section class="section container" id="features" aria-labelledby="features-title">
+        <div class="section-head">
+          <h2 id="features-title">What’s on the panel</h2>
+        </div>
+        <ul class="features">
+          <li>
+            <div>
+              <h3>Keys</h3>
+              <p>Apps, shortcuts and macros.</p>
+            </div>
+            <button type="button" class="btn btn--small" data-show-page="keys">Try it</button>
+          </li>
+          <li>
+            <div>
+              <h3>Music</h3>
+              <p>Spotify, Apple Music and YouTube Music.</p>
+            </div>
+            <button type="button" class="btn btn--small" data-show-page="music">Try it</button>
+          </li>
+          <li>
+            <div>
+              <h3>Claude usage</h3>
+              <p>Limits and an early warning.</p>
+            </div>
+            <button type="button" class="btn btn--small" data-show-alert="claude">Try it</button>
+          </li>
+          <li>
+            <div>
+              <h3>Calendar</h3>
+              <p>Apple and Google, with meeting reminders.</p>
+            </div>
+            <button type="button" class="btn btn--small" data-show-alert="meeting">Try it</button>
+          </li>
+          <li>
+            <div>
+              <h3>Mac</h3>
+              <p>Processor, memory and network.</p>
+            </div>
+            <button type="button" class="btn btn--small" data-show-page="mac">Try it</button>
+          </li>
+          <li>
+            <div>
+              <h3>Notes</h3>
+              <p>To-dos, a sticky note, or Reminders.</p>
+            </div>
+            <button type="button" class="btn btn--small" data-show-page="notes">Try it</button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section container" id="install" aria-labelledby="install-title">
+        <div class="section-head">
+          <h2 id="install-title">Running in about a minute</h2>
+          <p class="lead">Unzip it, start it, scan the code.</p>
+        </div>
+        <div class="split">
+          <div class="terminal" aria-label="Terminal commands">
+            <pre><code><span class="prompt">$</span> cd ~/macdeck
+<span class="prompt">$</span> ./macdeck
+<span class="out">Scan this with a phone or tablet camera.</span></code></pre>
+          </div>
+          <dl class="specs">
+            <div><dt>Mac</dt><dd>macOS 13+, Python 3.9+</dd></div>
+            <div><dt>Panel</dt><dd>Android, iPhone or iPad</dd></div>
+            <div><dt>Connection</dt><dd>Wi-Fi, or USB for Android</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section container" aria-labelledby="trust-title">
+        <div class="section-head">
+          <h2 id="trust-title">It stays on your desk</h2>
+        </div>
+        <div class="panels facts">
+          <div>
+            <h3>Runs on your Mac</h3>
+            <p>No account and no cloud.</p>
+          </div>
+          <div>
+            <h3>Paired, not open</h3>
+            <p>Keys run only what you set on the Mac.</p>
+          </div>
+          <div>
+            <h3>Yours to change</h3>
+            <p>MIT licensed, on GitHub.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container close" aria-labelledby="close-title">
+        <div class="close-text">
+          <h2 id="close-title">Give your spare screen a job.</h2>
+          <div class="actions">
+            <a class="btn btn--primary" href="https://github.com/p4rz1v4l26/macdeck/releases/latest">Download for Mac</a>
+            <a class="btn" href="https://github.com/p4rz1v4l26/macdeck#readme">Read the guide</a>
+          </div>
+        </div>
+        <ul class="theme-strip" aria-label="The five themes">
+          <li><img src="img/theme-tahoe.webp" width="844" height="390" loading="lazy" alt="Home page in the Tahoe theme: frosted glass on deep blue." /><span>Tahoe</span></li>
+          <li><img src="img/theme-daylight.webp" width="844" height="390" loading="lazy" alt="Home page in the Daylight theme: light glass." /><span>Daylight</span></li>
+          <li><img src="img/theme-graphite.webp" width="844" height="390" loading="lazy" alt="Home page in the Graphite theme: flat and dark." /><span>Graphite</span></li>
+          <li><img src="img/theme-aqua.webp" width="844" height="390" loading="lazy" alt="Home page in the Aqua theme: pinstripes and gel." /><span>Aqua</span></li>
+          <li><img src="img/theme-night.webp" width="844" height="390" loading="lazy" alt="Home page in the Night theme: true black for OLED screens." /><span>Night</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <p>MacDeck is open source under the MIT license, made by <a href="https://github.com/p4rz1v4l26">p4rz1v4l26</a>.</p>
+      <p class="fine">Not affiliated with Apple or Anthropic. Mac, macOS, iPhone and iPad are trademarks of Apple Inc.</p>
+    </footer>
+
+    <script>
+      // The live demo: fit the real panel (an iframe at a real device size) into the stage,
+      // and pass theme, page and alert choices to it.
+      ;(() => {
+        const stage = document.querySelector('[data-stage]')
+        const box = stage.querySelector('[data-device-box]')
+        const frame = box.querySelector('iframe')
+        const sizes = { phone: [844, 390], tablet: [1180, 820] }
+        let device = 'phone'
+
+        const fit = () => {
+          const [w, h] = sizes[device]
+          const maxH = Math.min(window.innerHeight * 0.72, 660)
+          const scale = Math.min(stage.clientWidth / w, maxH / h, 1.5)
+          frame.style.width = w + 'px'
+          frame.style.height = h + 'px'
+          frame.style.transform = `scale(${scale})`
+          box.style.width = w * scale + 'px'
+          box.style.height = h * scale + 'px'
+          box.classList.add('fitted')
+        }
+
+        const send = (message) => frame.contentWindow?.postMessage(message, location.origin)
+        const press = (group, button) => {
+          stage.querySelectorAll(group + ' button').forEach((b) => b.setAttribute('aria-pressed', b === button))
+        }
+
+        stage.querySelectorAll('[data-device]').forEach((b) =>
+          b.addEventListener('click', () => {
+            device = b.dataset.device
+            press('.segmented', b)
+            fit()
+          }),
+        )
+        stage.querySelectorAll('[data-theme]').forEach((b) =>
+          b.addEventListener('click', () => {
+            press('.themes', b)
+            send({ macdeckTheme: b.dataset.theme })
+          }),
+        )
+
+        const alerts = {
+          claude: { title: 'Claude session limit: 90% used', body: 'It resets in 1h 12m.', level: 'urgent' },
+          meeting: { title: 'Design review', body: 'Starts in 5 min at Google Meet.', level: 'warn' },
+        }
+        const showDemo = () => stage.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' })
+        document.querySelectorAll('[data-show-page]').forEach((b) =>
+          b.addEventListener('click', () => {
+            showDemo()
+            send({ macdeckPage: b.dataset.showPage })
+          }),
+        )
+        document.querySelectorAll('[data-show-alert]').forEach((b) =>
+          b.addEventListener('click', () => {
+            showDemo()
+            send({ macdeckPage: 'home', macdeckAlert: alerts[b.dataset.showAlert] })
+          }),
+        )
+
+        new ResizeObserver(fit).observe(stage)
+        window.addEventListener('resize', fit)
+        fit()
+      })()
+    </script>
+  </body>
+</html>

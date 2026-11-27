@@ -3,7 +3,7 @@ import Banner from './components/Banner.jsx'
 import Icon from './components/Icon.jsx'
 import RestScreen from './components/RestScreen.jsx'
 import StartScreen from './components/StartScreen.jsx'
-import { api, local } from './lib/api.js'
+import { api, DEMO, local } from './lib/api.js'
 import { useAutoFullscreen } from './lib/fullscreen.js'
 import Calendar from './pages/Calendar.jsx'
 import Home from './pages/Home.jsx'
@@ -24,13 +24,14 @@ const PAGES = [
 ]
 
 const DISCONNECTED = {
-  401: 'This phone isn’t paired yet. Scan the QR code shown on your Mac.',
-  other: 'Can’t reach your Mac. Check that MacDeck is running and the phone is on the same Wi-Fi or plugged in.',
+  401: 'This device isn’t paired yet. Scan the QR code shown on your Mac.',
+  other: 'Can’t reach your Mac. Check that MacDeck is running and this device is on the same Wi-Fi or plugged in.',
 }
 
 // Keep the screen on where the browser allows it (it needs a secure page: USB, or the Mac itself).
 function useWakeLock() {
   useEffect(() => {
+    if (DEMO) return
     let lock
     const grab = async () => {
       try {
@@ -81,8 +82,9 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
-    history.replaceState(null, '', '#' + page)
+    history.replaceState(null, '', location.pathname + location.search + '#' + page)
   }, [page])
+
 
   const refresh = useCallback(async () => {
     try {
@@ -102,6 +104,19 @@ export default function App() {
     refresh()
     const t = setInterval(() => !document.hidden && refresh(), 2000)
     return () => clearInterval(t)
+  }, [refresh])
+
+  // On the website, the page around the demo can switch its theme and page, and show an alert.
+  useEffect(() => {
+    if (!DEMO) return
+    const fromPage = (e) => {
+      if (e.origin !== location.origin) return
+      if (e.data?.macdeckTheme) setTheme(e.data.macdeckTheme)
+      if (PAGES.some((p) => p.id === e.data?.macdeckPage)) setPage(e.data.macdeckPage)
+      if (e.data?.macdeckAlert) api('demo/alert', { method: 'POST', body: e.data.macdeckAlert }).then(refresh)
+    }
+    window.addEventListener('message', fromPage)
+    return () => window.removeEventListener('message', fromPage)
   }, [refresh])
 
   const step = (by) => {

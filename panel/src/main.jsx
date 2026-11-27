@@ -7,7 +7,7 @@ import './styles/base.css'
 import './styles/app.css'
 
 // Only on a secure page (the Mac itself, or a phone on USB), which is also where Chrome allows installing.
-if ('serviceWorker' in navigator && window.isSecureContext) {
+if ('serviceWorker' in navigator && window.isSecureContext && import.meta.env.MODE !== 'demo') {
   navigator.serviceWorker.register('sw.js').catch(() => {})
 }
 

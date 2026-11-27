@@ -54,7 +54,8 @@ function ThemePicker({ theme, setTheme }) {
         Open full screen on this device
       </label>
       <p className="quiet">
-        Phones only allow full screen after a tap, so the panel asks for one when it opens. Turn this off on a device you
+        Phones and tablets only allow full screen after a tap, so the panel asks for one when it opens. On an iPhone or
+        iPad, use Share → Add to Home Screen instead. Turn this off on a device you
         also use as a normal browser.
       </p>
     </section>
@@ -154,7 +155,7 @@ export default function Settings({ data, theme, setTheme }) {
         <section className="tile">
           <h2>Keys, alerts and calendars</h2>
           <p className="quiet">
-            Change these on your Mac at localhost:8765, or with this phone connected by USB. Over Wi-Fi the phone can press
+            Change these on your Mac at localhost:8765, or with this device connected by USB. Over Wi-Fi a device can press
             keys but never change what they do.
           </p>
         </section>
@@ -207,7 +208,7 @@ export default function Settings({ data, theme, setTheme }) {
             </div>
             <label className="check">
               <input type="checkbox" checked={cfg.alerts.sound} onChange={(e) => setAlerts({ sound: e.target.checked })} />
-              Play a short sound on the phone with each alert
+              Play a short sound on the panel with each alert
             </label>
           </section>
 
@@ -265,8 +266,8 @@ export default function Settings({ data, theme, setTheme }) {
           <section className="tile pair">
             <div className="qr" dangerouslySetInnerHTML={{ __html: cfg.pair_qr }} />
             <div>
-              <h2>Pair a phone over Wi-Fi</h2>
-              <p className="quiet">Scan this with the phone's camera while it’s on the same Wi-Fi.</p>
+              <h2>Pair a phone or tablet over Wi-Fi</h2>
+              <p className="quiet">Scan this with the device’s camera while it’s on the same Wi-Fi.</p>
               <p className="url">{cfg.pair_url}</p>
             </div>
           </section>

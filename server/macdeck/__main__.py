@@ -14,21 +14,23 @@ def _print_pairing(app) -> None:
     url = deck.pair_url()
     print(f"\n  MacDeck {__version__} is running{' with demo data' if deck.demo else ''}.\n")
     print(f"  Settings, on this Mac   http://localhost:{paths.PORT}/#settings")
-    print(f"  Phone on USB            http://localhost:{paths.PORT}   (start with: ./macdeck usb)")
-    print(f"  Phone on Wi-Fi          {url}\n")
+    print(f"  Android on USB          http://localhost:{paths.PORT}   (start with: ./macdeck usb)")
+    print(f"  Devices on Wi-Fi        {url}\n")
     try:
         import qrcode
 
         code = qrcode.QRCode(border=1)
         code.add_data(url)
         code.print_ascii(invert=True)
-        print("  Scan this with the phone's camera to open the panel over Wi-Fi.\n")
+        print("  Scan this with a phone or tablet camera to open the panel over Wi-Fi.\n")
     except ImportError:
         pass
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="macdeck", description="An Android phone as a desk panel for your Mac.")
+    parser = argparse.ArgumentParser(
+        prog="macdeck", description="Any phone, tablet or iPad as a desk panel for your Mac."
+    )
     parser.add_argument("command", nargs="?", default="serve", choices=["serve", "demo", "doctor"])
     parser.add_argument("--no-menu-bar", action="store_true", help="don't show the menu-bar icon")
     parser.add_argument("--version", action="version", version=f"macdeck {__version__}")

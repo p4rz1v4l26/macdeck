@@ -1,4 +1,4 @@
-import { usePhoneBattery } from '../lib/hooks.js'
+import { useDeviceBattery } from '../lib/hooks.js'
 import Icon from './Icon.jsx'
 
 const RADIUS = 20
@@ -34,11 +34,11 @@ function Ring({ device }) {
   )
 }
 
-// The Mac and its Bluetooth devices from the server, plus this phone's own battery.
+// The Mac and its Bluetooth devices from the server, plus the battery of the device showing the panel.
 export default function BatteryRings({ devices, limit = 6 }) {
-  const phone = usePhoneBattery()
+  const own = useDeviceBattery()
   const all = [...(devices || [])]
-  if (phone) all.push({ name: 'This phone', kind: 'phone', ...phone })
+  if (own) all.push({ name: 'This device', ...own })
   if (!all.length) return null
   return <ul className="batteries">{all.slice(0, limit).map((d) => <Ring key={d.name} device={d} />)}</ul>
 }

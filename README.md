@@ -1,8 +1,10 @@
 # MacDeck
 
-Turn an old Android phone into a desk panel for your Mac. It shows the time, your next
-meetings, what's playing, your devices' batteries and how much of your Claude plan you've used,
-and gives you a grid
+[macdeck.parzival.site](https://macdeck.parzival.site)
+
+Turn any spare phone, tablet or iPad into a desk panel for your Mac. It shows the time, your
+next meetings, what's playing, your devices' batteries and how much of your Claude plan you've
+used, and gives you a grid
 of Stream Deck-style keys that open apps, press shortcuts and run commands on the Mac.
 
 ![MacDeck's home page in the Tahoe theme: a large clock with battery rings for the Mac,
@@ -10,7 +12,7 @@ keyboard, mouse and AirPods, the next two calendar events, the song playing, and
 session and weekly usage](docs/home.png)
 
 MacDeck is two pieces: a small Python server that runs on your Mac and reads what's happening
-there, and a web panel that the phone opens full screen in Chrome. Nothing leaves your desk
+there, and a web panel that any phone or tablet opens full screen in its browser. Nothing leaves your desk
 except the requests MacDeck makes for you (Claude usage, iCal links you add, and website icons).
 
 ## What it does
@@ -26,15 +28,15 @@ except the requests MacDeck makes for you (Claude usage, iCal links you add, and
   iCal links, such as a Google Calendar's secret address.
 - **Claude usage.** Your 5-hour session and weekly limits with their reset times, and an alert
   before you run out.
-- **Alerts.** A banner on the phone when Claude usage crosses a threshold or is on pace to run
+- **Alerts.** A banner on the panel when Claude usage crosses a threshold or is on pace to run
   out early, before a meeting, when the Mac or a Bluetooth device is low on battery, or when one
   of your scripts asks.
 - **Notes and to-dos.** A checklist and a sticky note, kept in MacDeck or in Apple Reminders.
 - **Batteries.** Rings for the Mac, Apple and third-party Bluetooth keyboards, mice and
-  headphones, and the phone itself, with an alert when one runs low. Devices that macOS shows no
+  headphones, and the device showing the panel, with an alert when one runs low. Devices that macOS shows no
   level for are read through Bluetooth's standard battery service.
 - **Mac.** CPU, memory, storage, network and the busiest apps.
-- **Five themes,** and screen care for a phone that's always on: the panel goes dark when the
+- **Five themes,** and screen care for a screen that's always on: the panel goes dark when the
   Mac is idle and shifts by a few pixels over time.
 
 | | |
@@ -47,7 +49,8 @@ except the requests MacDeck makes for you (Claude usage, iCal links you add, and
 
 - A Mac with macOS 13 or later and Python 3.9 or later (`python3` ships with Apple's
   Command Line Tools; macOS offers to install them the first time you run it).
-- An Android phone with Android 10 or later and Chrome, on the same Wi-Fi or connected by USB.
+- Any phone or tablet with a current browser, on the same Wi-Fi: an Android device with Chrome
+  (Android 10 or later), or an iPhone or iPad with Safari. Tested on Android phones and iPad.
 - Node.js 18 or later, only if you build the panel from source.
 
 ## Install
@@ -61,8 +64,9 @@ cd ~/macdeck
 ```
 
 The first run creates a private Python environment in `.venv` and takes about a minute. MacDeck
-then prints a QR code. Scan it with the phone's camera and the panel opens in Chrome; tap once
-to go full screen.
+then prints a QR code. Scan it with your phone or tablet's camera and the panel opens in its
+browser. On Android, tap once to go full screen; on an iPhone or iPad, use Share → Add to Home
+Screen and open MacDeck from there.
 
 To build from source instead, clone the repository and run `./macdeck` the same way. It builds
 the panel with npm the first time.
@@ -71,7 +75,7 @@ the panel with npm the first time.
 
 ```
 ./macdeck              start
-./macdeck usb          start, and link a phone plugged in by USB
+./macdeck usb          start, and link an Android device plugged in by USB
 ./macdeck demo         start with made-up data, to try it or take screenshots
 ./macdeck doctor       check music, calendar and Claude access, and say what to switch on
 ./macdeck login on     start automatically when you log in (login off to undo)
@@ -81,17 +85,21 @@ the panel with npm the first time.
 Settings live at <http://localhost:8765/#settings> on the Mac. When the menu-bar item is shown,
 it has a link there too.
 
-### Connecting the phone
+### Connecting a phone or tablet
 
 **Wi-Fi.** Scan the QR code from the Terminal or from Settings. The link carries a pairing key;
 devices without it are refused.
 
-**USB.** Turn on *Developer options → USB debugging* on the phone, plug it in, and run
+**iPhone and iPad.** Connect over Wi-Fi as above, then choose Share → **Add to Home Screen** in
+Safari. Opened from the Home Screen, the panel fills the screen. Turn off Auto-Lock while it's on
+the desk (Settings → Display & Brightness), or use Guided Access to keep it on the panel.
+
+**Android over USB.** Turn on *Developer options → USB debugging*, plug it in, and run
 `./macdeck usb`. MacDeck downloads Google's `adb` into `.tools/` if it isn't installed. Then open
-<http://localhost:8765> in Chrome on the phone. Over USB the screen stays awake by itself, and
+<http://localhost:8765> in Chrome on the device. Over USB the screen stays awake by itself, and
 Chrome offers *Install app*, which opens MacDeck full screen from the home screen.
 
-Over Wi-Fi, turn on *Developer options → Stay awake* so the screen doesn't sleep while charging.
+On Android over Wi-Fi, turn on *Developer options → Stay awake* so the screen doesn’t sleep while charging.
 
 ## Permissions
 
@@ -134,14 +142,14 @@ curl -X POST localhost:8765/api/notify \
   -d '{"title": "Build finished", "body": "main is green", "level": "info"}'
 ```
 
-`level` is `info`, `warn` or `urgent`. Urgent alerts stay on the phone until tapped.
+`level` is `info`, `warn` or `urgent`. Urgent alerts stay on the panel until tapped.
 
 ## Privacy and security
 
-- The server listens on port 8765. Requests from the Mac itself and from a phone on USB are
+- The server listens on port 8765. Requests from the Mac itself and from an Android device on USB are
   trusted. Any other device must send the pairing key, and can press keys and edit notes but
   can't change what a key does. Cross-site requests from web pages are refused.
-- The phone only ever learns a key's name, icon and colour; the command behind it stays on
+- The panel only ever learns a key's name, icon and colour; the command behind it stays on
   the Mac.
 - Settings and notes are stored in `~/Library/Application Support/MacDeck/`, readable only by
   you. Delete `config.json` there to reset everything, including the pairing key.
@@ -178,12 +186,10 @@ machine. To add a theme, copy a block in `panel/src/styles/tokens.css` and add i
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
-## Credits
+## Trademarks
 
-The idea of an old phone as a desk panel comes from [PhoneBox](https://github.com/ersinkoc/phonebox)
-by Ersin Koç. MacDeck is a separate implementation focused on macOS.
-
-MacDeck isn't affiliated with Apple or Anthropic. Mac and macOS are trademarks of Apple Inc.
+MacDeck isn't affiliated with Apple or Anthropic. Mac, macOS, iPhone and iPad are trademarks of
+Apple Inc.
 
 ## License
 

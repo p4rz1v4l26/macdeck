@@ -1,3 +1,3 @@
-"""MacDeck: an Android phone as a desk panel for your Mac."""
+"""MacDeck: any phone, tablet or iPad as a desk panel for your Mac."""
 
 __version__ = "0.1.0"

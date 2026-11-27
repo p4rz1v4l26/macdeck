@@ -1,6 +1,6 @@
 """The web server: serves the panel and the API the panel polls.
 
-Trust model: requests from this Mac (and from a phone on USB, which arrives through an
+Trust model: requests from this Mac (and from an Android device on USB, which arrives through an
 `adb reverse` tunnel as localhost) are trusted. Any other device must send the pairing key,
 and can press keys or edit notes but never change what a key does.
 """
@@ -185,7 +185,7 @@ def create_app(home: Path | None = None, demo_mode: bool | None = None, backgrou
 
     def from_this_mac(request: Request) -> None:
         if not request.state.local:
-            raise HTTPException(403, "Change this on the Mac, or with the phone connected by USB.")
+            raise HTTPException(403, "Change this on the Mac, or with the device connected by USB.")
 
     async def in_thread(fn, *args):
         return await asyncio.get_running_loop().run_in_executor(None, fn, *args)

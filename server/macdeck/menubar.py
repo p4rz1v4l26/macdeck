@@ -22,7 +22,7 @@ def run_with_menu_bar(app, port: int) -> bool:
     class MenuBar(rumps.App):
         def __init__(self):
             super().__init__("MacDeck", title="MacDeck", quit_button="Quit MacDeck")
-            self.menu = ["Open settings", "Copy phone link"]
+            self.menu = ["Open settings", "Copy pairing link"]
             rumps.Timer(self.refresh, 30).start()
 
         def refresh(self, _):
@@ -34,7 +34,7 @@ def run_with_menu_bar(app, port: int) -> bool:
         def open_settings(self, _):
             webbrowser.open(f"http://localhost:{port}/#settings")
 
-        @rumps.clicked("Copy phone link")
+        @rumps.clicked("Copy pairing link")
         def copy_link(self, _):
             subprocess.run(["pbcopy"], input=deck.pair_url().encode(), check=False)
 
